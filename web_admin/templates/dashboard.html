@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card"><h3>مبيعات اليوم ({{ today }})</h3><p><strong>{{ "%.2f"|format(sales.grand_total) }} {{ currency }}</strong> ({{ sales.completed_count }} فاتورة)</p></div>
+  <div class="card"><h3>المبيعات النقدية</h3><p><strong>{{ "%.2f"|format(sales.cash_total) }} {{ currency }}</strong></p></div>
+  <div class="card"><h3>المبيعات الآجلة</h3><p><strong>{{ "%.2f"|format(sales.credit_total) }} {{ currency }}</strong></p></div>
+  <div class="card"><h3>إجمالي ديون العملاء</h3><p><strong>{{ "%.2f"|format(ledger.total_debt) }} {{ currency }}</strong></p></div>
+</div>
+<div class="card">
+  <h3>أعلى الأصناف مبيعاً اليوم</h3>
+  <table>
+    <tr><th>الصنف</th><th>القسم</th><th>الكمية</th><th>الإيراد</th></tr>
+    {% for it in top_items %}
+    <tr><td>{{ it.item_name }}</td><td>{{ it.category }}</td><td>{{ it.total_qty }}</td><td>{{ "%.2f"|format(it.total_revenue) }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

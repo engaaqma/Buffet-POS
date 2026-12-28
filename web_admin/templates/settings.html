@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>إعدادات النظام وفحص البريد الإلكتروني</h2>
+  {% if email_result %}
+    <div class="{{ 'flash-success' if email_result.ok else 'flash-error' }}">
+      {{ email_result.message }} ({{ email_result.timestamp }})
+    </div>
+  {% endif %}
+  <form method="post">
+    <div class="grid">
+      <label>اسم المشروع:<br><input type="text" name="project_name" value="{{ cfg.project_name }}" style="width:100%;padding:6px;"></label>
+      <label>العملة:<br><input type="text" name="currency" value="{{ cfg.currency }}" style="width:100%;padding:6px;"></label>
+      <label>نسبة الضريبة:<br><input type="number" step="0.01" name="tax_rate" value="{{ cfg.tax_rate }}" style="width:100%;padding:6px;"></label>
+      <label>اسم الطابعة:<br><input type="text" name="printer_name" value="{{ cfg.printer.printer_name }}" style="width:100%;padding:6px;"></label>
+      <label>عرض الورق (mm):<br><input type="number" name="paper_width_mm" value="{{ cfg.printer.paper_width_mm }}" style="width:100%;padding:6px;"></label>
+      <label>بريد المشرف:<br><input type="email" name="admin_notification_email" value="{{ cfg.admin_notification_email }}" style="width:100%;padding:6px;"></label>
+      <label>خادم SMTP:<br><input type="text" name="smtp_server" value="{{ cfg.smtp_config.smtp_server }}" style="width:100%;padding:6px;"></label>
+      <label>منفذ SMTP:<br><input type="number" name="smtp_port" value="{{ cfg.smtp_config.smtp_port }}" style="width:100%;padding:6px;"></label>
+      <label>بريد المرسل:<br><input type="email" name="sender_email" value="{{ cfg.smtp_config.sender_email }}" style="width:100%;padding:6px;"></label>
+    </div>
+    <p style="margin-top:14px;">
+      <button class="btn" type="submit" name="action" value="save">حفظ الإعدادات</button>
+      <button class="btn" type="submit" name="action" value="test_email" style="background:#0f766e;">إرسال بريد اختباري الآن</button>
+    </p>
+  </form>
+</div>
+{% endblock %}

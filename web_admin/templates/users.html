@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>إضافة موظف</h2>
+  <form method="post" action="{{ url_for('create_user_route') }}">
+    <input type="text" name="username" placeholder="اسم المستخدم" required>
+    <input type="text" name="full_name" placeholder="الاسم الكامل" required>
+    <select name="role">
+      <option value="cashier">cashier</option>
+      <option value="supervisor">supervisor</option>
+      <option value="accountant">accountant</option>
+    </select>
+    <input type="password" name="pin" placeholder="PIN (4+)" required>
+    <button class="btn" type="submit">إنشاء</button>
+  </form>
+</div>
+<div class="card">
+  <h2>الموظفون</h2>
+  <table>
+    <tr><th>رقم</th><th>اسم المستخدم</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th>إجراء</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.user_id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.full_name }}</td>
+      <td>{{ u.role }}</td>
+      <td>{{ "نشط" if u.is_active else "معطل" }}</td>
+      <td>
+        <form method="post" action="{{ url_for('toggle_user_route', target_user_id=u.user_id) }}">
+          <input type="hidden" name="next_state" value="{{ '0' if u.is_active else '1' }}">
+          <button class="btn" type="submit">{{ "تعطيل" if u.is_active else "تفعيل" }}</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>العروض المقترحة بالذكاء الاصطناعي</h2>
+  <a class="btn" href="{{ url_for('offers_view', analyze='1') }}">تحليل الفواتير واقتراح عروض الآن</a>
+  {% if suggestions %}
+  <table>
+    <tr><th>العرض</th><th>التكرار</th><th>Lift</th><th>السعر الأصلي</th><th>السعر المقترح</th><th>التوفير</th><th>تفعيل</th></tr>
+    {% for s in suggestions %}
+    <tr>
+      <td>{{ s.offer_name }}</td>
+      <td>{{ s.co_occurrence_count }}</td>
+      <td>{{ s.lift }}</td>
+      <td>{{ "%.2f"|format(s.original_total) }}</td>
+      <td><strong>{{ "%.2f"|format(s.suggested_offer_price) }}</strong></td>
+      <td>{{ "%.2f"|format(s.savings_amount) }}</td>
+      <td>
+        <form method="post" action="{{ url_for('publish_offer_route') }}">
+          <input type="hidden" name="offer_name" value="{{ s.offer_name }}">
+          <input type="hidden" name="bundle_price" value="{{ s.suggested_offer_price }}">
+          <input type="hidden" name="original_total" value="{{ s.original_total }}">
+          <input type="hidden" name="items" value="{{ s['items']|join('|') }}">
+          <input type="hidden" name="reason" value="{{ s.reason }}">
+          <button class="btn" type="submit">تفعيل</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>العروض النشطة في الكاشير</h2>
+  <table>
+    <tr><th>رقم</th><th>اسم العرض</th><th>سعر العرض</th><th>الأصلي</th><th>الوصف</th><th>إيقاف</th></tr>
+    {% for o in active_offers %}
+    <tr>
+      <td>{{ o.offer_id }}</td>
+      <td>{{ o.offer_name }}</td>
+      <td>{{ "%.2f"|format(o.bundle_price) }}</td>
+      <td>{{ "%.2f"|format(o.original_total) }}</td>
+      <td>{{ o.description }}</td>
+      <td>
+        <form method="post" action="{{ url_for('toggle_offer_route', offer_id=o.offer_id) }}">
+          <button class="btn" type="submit">إيقاف</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

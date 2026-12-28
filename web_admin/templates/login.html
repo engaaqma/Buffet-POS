@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width: 420px; margin: 60px auto;">
+  <h2 style="color: #1b365d;">تسجيل دخول لوحة الإدارة</h2>
+  <form method="post">
+    <p><label>اسم المستخدم:<br><input type="text" name="username" required style="width:100%;padding:8px;"></label></p>
+    <p><label>الرمز السري (PIN):<br><input type="password" name="pin" required style="width:100%;padding:8px;"></label></p>
+    <button class="btn" type="submit">دخول</button>
+  </form>
+</div>
+{% endblock %}

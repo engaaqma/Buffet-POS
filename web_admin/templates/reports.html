@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>التقارير التفصيلية</h2>
+  <form method="get" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <label>من: <input type="date" name="start_date" value="{{ start_date }}"></label>
+    <label>إلى: <input type="date" name="end_date" value="{{ end_date }}"></label>
+    <label>الدفع:
+      <select name="payment_type">
+        <option value="">الكل</option>
+        <option value="نقد" {% if payment_type == 'نقد' %}selected{% endif %}>نقد</option>
+        <option value="آجل" {% if payment_type == 'آجل' %}selected{% endif %}>آجل</option>
+      </select>
+    </label>
+    <button class="btn" type="submit">تصفية</button>
+    {% if has_permission(current_user, 'can_export_reports') %}
+    <a class="btn" href="{{ url_for('export_reports_csv', start_date=start_date, end_date=end_date, payment_type=payment_type) }}">تصدير CSV</a>
+    {% endif %}
+  </form>
+  <form method="post" action="{{ url_for('send_report_email') }}" style="margin-top:10px;">
+    <button class="btn" type="submit">إرسال التقرير الشهري إلى بريد المشرف</button>
+  </form>
+</div>
+<div class="card">
+  <h3>الفواتير ({{ sales.completed_count }} مكتملة | الإجمالي: {{ "%.2f"|format(sales.grand_total) }} {{ currency }})</h3>
+  <table>
+    <tr><th>رقم</th><th>التاريخ</th><th>الكاشير</th><th>الدفع</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th></tr>
+    {% for r in sales.rows %}
+    <tr><td>{{ r.invoice_id }}</td><td>{{ r.created_at }}</td><td>{{ r.cashier_name }}</td><td>{{ r.payment_type }}</td><td>{{ r.customer_name }}</td><td>{{ "%.2f"|format(r.total_amount) }}</td><td>{{ r.status }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h3>كشف حسابات الآجل (إجمالي الديون: {{ "%.2f"|format(ledger.total_debt) }} {{ currency }})</h3>
+  <table>
+    <tr><th>العميل</th><th>الهاتف</th><th>الحد الائتماني</th><th>الرصيد</th><th>المتاح</th></tr>
+    {% for c in ledger.customers %}
+    <tr><td>{{ c.customer_name }}</td><td>{{ c.phone }}</td><td>{{ "%.2f"|format(c.credit_limit) }}</td><td>{{ "%.2f"|format(c.credit_balance) }}</td><td>{{ "%.2f"|format(c.remaining_limit) }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

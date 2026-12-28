@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>سجل التدقيق الأمني (آخر 100 عملية)</h2>
+  <table>
+    <tr><th>رقم</th><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>الجدول</th><th>المعرف</th><th>التفاصيل</th></tr>
+    {% for log in logs %}
+    <tr>
+      <td>{{ log.log_id }}</td>
+      <td>{{ log.created_at }}</td>
+      <td>{{ log.username }}</td>
+      <td>{{ log.action_type }}</td>
+      <td>{{ log.target_table }}</td>
+      <td>{{ log.target_id or "—" }}</td>
+      <td>{{ log.details }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

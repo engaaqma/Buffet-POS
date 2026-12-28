@@ -1,0 +1,13 @@
+.env
+settings.json
+prices.enc
+exports/
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.log
+*.docx
+Icon.ico
+Icon.png
+assets/icons/
